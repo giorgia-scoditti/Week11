@@ -1,4 +1,5 @@
 from string import punctuation
+from networkx.algorithms import dfs_tree
 from database.DAO import DAO
 import networkx as nx
 
@@ -90,3 +91,28 @@ class Model:
                         self._grafo.add_edge(a1, a2, p=1) # Altrimenti, la creo con peso 1.
 
         return self._grafo
+
+    # Approccio per calcolare la componente connessa.
+    # Uso l'implementazione della visita in profondità fornita da NetworkX, dfs_tree().
+    def calcolaComponenteConnessa(self, nodo_sorgente):
+        albero = nx.dfs_tree(self._grafo, nodo_sorgente)
+        return albero
+
+    # Approccio basato su una implementazione della visita in profondità.
+    # Seguo lo pseudocodice mostrato, con soluzione ricorsiva.
+    def visita_in_profondita_ricorsiva(self, nodo_sorgente):
+        visitati = set()  # Insieme che uso per tenere traccia dei nodi già visitati.
+        elenco_nodi = []  # Lista che terrà in ordine i nodi dell'albero di visita.
+
+        # Funzione ricorsiva.
+        def ricorsione(nodo):
+            visitati.add(nodo)
+            elenco_nodi.append(nodo)
+            for vicino in self._grafo.neighbors(nodo):
+                if vicino not in visitati:
+                    ricorsione(vicino)
+
+        # Faccio partire la ricorsione sul nodo sorgente.
+        ricorsione(nodo_sorgente)
+
+        return elenco_nodi

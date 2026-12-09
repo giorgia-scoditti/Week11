@@ -20,10 +20,10 @@ class DAO:
         conn = DBConnect.get_connection()
         cursor = conn.cursor(dictionary=True)
         query = """SELECT a1.author_id AS id1, a2.author_id AS id2, count(*) AS p
-                    FROM authorship a1, authorship a2
-                    WHERE a1.publication_id = a2.publication_id 
-                    AND a1.author_id < a2.author_id
-                    GROUP BY a1.author_id, a2.author_id
+                   FROM authorship a1, authorship a2
+                   WHERE a1.publication_id = a2.publication_id 
+                   AND a1.author_id < a2.author_id
+                   GROUP BY a1.author_id, a2.author_id
                 """
         cursor.execute(query)
         result = []

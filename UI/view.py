@@ -47,3 +47,6 @@ class View:
 
     def update_page(self):
         self._page.update()
+
+    def alert(self, msg):
+        self._page.open(ft.AlertDialog(title=ft.Text(msg)))
